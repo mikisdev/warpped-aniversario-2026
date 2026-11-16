@@ -15,17 +15,29 @@ function barajar<T>(a: T[]): T[] {
   selector: 'app-quiz',
   template: `
     <div class="quiz">
+      <div
+        class="qz-seg"
+        role="img"
+        [attr.aria-label]="t.paso + ' ' + (n() + 1) + ' ' + t.separador + ' ' + total"
+        [style.--n]="n() + 1"
+        [style.--t]="total"
+      ></div>
       <p class="quiz-step">{{ t.paso }} {{ n() + 1 }} {{ t.separador }} {{ total }}</p>
-      <h2 class="quiz-q">{{ pregunta().q }}</h2>
-      <div class="quiz-opts">
-        @for (o of opciones(); track o) {
-          <button type="button" class="quiz-opt" (click)="elegir(o)">{{ o }}</button>
-        }
-      </div>
+      @for (p of [pregunta()]; track p) {
+        <div class="qz-q-wrap">
+          <h2 class="quiz-q pop" style="--pop-y: 16px">{{ p.q }}</h2>
+        </div>
+        <div class="quiz-opts">
+          @for (o of opciones(); track o) {
+            <button type="button" class="quiz-opt" (click)="elegir(o)">{{ o }}</button>
+          }
+        </div>
+      }
       @if (fallo()) {
-        <p class="quiz-err">
-          {{ t.fallo }} {{ reinicia ? t.falloReinicia : t.falloRepite }}
-        </p>
+        <div class="quiz-err" role="status">
+          <span class="stamp qz-stamp">{{ t.fallo }}</span>
+          <p>{{ reinicia ? t.falloReinicia : t.falloRepite }}</p>
+        </div>
       }
     </div>
   `,

@@ -10,6 +10,7 @@ import { Paleta, Pregunta } from './tipos';
 
 export const TEST = {
   kicker: '¿Cuánto nos conocemos?',
+  etiqueta: 'Último reto', // pegatina junto al título
   // true: al fallar se vuelve a la pregunta 1. false: solo se repite la pregunta.
   reiniciar: true,
   textos: {
@@ -52,5 +53,5 @@ export const TEST = {
     },
   ] as Pregunta[],
   paleta: ['#2a0a1e', '#6e1b4a', '#ff4f8a', '#ffb14f', '#7c4dff'] as Paleta,
-  emojis: ['❓', '💭', '✨'],
+
 };

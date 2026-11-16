@@ -54,13 +54,28 @@ const PARADAS: Parada[] = [
 const PUNTOS = [ORIGEN, ...PARADAS];
 const TRAMOS = PARADAS.map((_, i) => tramo(PUNTOS[i], PUNTOS[i + 1], i % 2 === 0 ? 0.15 : -0.15));
 
+// Flecha de dirección en el punto medio de cada tramo (solo decorativa, derivada de los mismos puntos).
+// En t = 0,5 de una cuadrática la posición es mid + 0,5·(−dy·c, dx·c) y la tangente es b − a.
+const FLECHAS = PARADAS.map((_, i) => {
+  const a = PUNTOS[i];
+  const b = PUNTOS[i + 1];
+  const c = i % 2 === 0 ? 0.15 : -0.15;
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  return {
+    x: Math.round(((a.x + b.x) / 2 - dy * c * 0.5) * 10) / 10,
+    y: Math.round(((a.y + b.y) / 2 + dx * c * 0.5) * 10) / 10,
+    ang: Math.round((Math.atan2(dy, dx) * 180) / Math.PI),
+  };
+});
+
 export const VIAJES = {
   kicker: 'Viajes',
   icono: '📍',
   // El primero es el «primer viaje del año» (lo usa la pregunta 2 del test)
   lugares: ['Islantilla', 'A Coruña', 'Lisboa', 'Granada'],
   paleta: ['#3b1209', '#8a2f2f', '#ff8a4f', '#ff4f6e', '#ffd24f'] as Paleta,
-  emojis: ['✈️', '🌍', '📸'],
+
 
   // Mapa animado: la línea sale de Cáceres y recorre las paradas en orden
   mapa: {
@@ -68,5 +83,6 @@ export const VIAJES = {
     contorno: CONTORNO,
     paradas: PARADAS,
     tramos: TRAMOS,
+    flechas: FLECHAS,
   },
 };

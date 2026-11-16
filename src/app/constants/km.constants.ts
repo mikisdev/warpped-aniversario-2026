@@ -6,5 +6,5 @@ export const KM = {
   valor: 120,
   unidad: 'km',
   paleta: ['#0a2b1f', '#1b6b45', '#4fff9b', '#2fb4ff', '#d4ff4f'] as Paleta,
-  emojis: ['👟', '🏃', '💨'],
+
 };

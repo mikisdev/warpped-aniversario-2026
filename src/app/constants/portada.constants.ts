@@ -9,6 +9,5 @@ export const PORTADA = {
   anio: 2026,
   // [fondoA, fondoB, mancha1, mancha2, mancha3]
   paleta: ['#1b0f3b', '#5b1b6e', '#ff4fa3', '#7c4dff', '#ffb14f'] as Paleta,
-  // Emojis flotantes de esta pantalla
-  emojis: ['💖', '✨', '🎂'],
+
 };

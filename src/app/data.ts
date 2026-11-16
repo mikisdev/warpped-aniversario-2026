@@ -1,5 +1,5 @@
 // Agregador. NO se edita aquí: el contenido vive en src/app/constants/*.constants.ts
-// (un fichero por pantalla). Se mantienen D, QUIZ, PALETTES y THEMES con la misma forma.
+// (un fichero por pantalla). Exporta D, QUIZ y PALETTES.
 
 import { CANCIONES } from './constants/canciones.constants';
 import { KM } from './constants/km.constants';
@@ -36,13 +36,3 @@ export const PALETTES: PorPantalla<Paleta> = [
   REGALO.paleta,
 ];
 
-// Emojis flotantes por pantalla (0..6)
-export const THEMES: PorPantalla<string[]> = [
-  PORTADA.emojis,
-  CANCIONES.emojis,
-  VIAJES.emojis,
-  KM.emojis,
-  TIKTOK.emojis,
-  TEST.emojis,
-  REGALO.emojis,
-];

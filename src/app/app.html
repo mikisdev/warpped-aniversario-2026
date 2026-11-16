@@ -15,18 +15,71 @@
         <div class="mix" aria-hidden="true">
           <span class="grain"></span>
           <span class="halftone"></span>
-          <span class="sticker st-star" style="--r: 12deg; --d: 0.5s"></span>
-          <span class="sticker st-dot" style="--r: -8deg; --d: 0.7s"></span>
-          <span class="sticker st-star st-star2" style="--r: -16deg; --d: 0.9s"></span>
-          <span class="sticker st-ticket" style="--r: -9deg; --d: 0.6s">El primero de <b>MUCHOS</b></span>
+          <span class="sticker sticker--flat st-star" style="--rot: 12deg; --d: 0.5s"></span>
+          <span class="sticker st-dot" style="--rot: -8deg; --d: 0.7s"></span>
+          <span class="sticker sticker--flat st-star st-star2" style="--rot: -16deg; --d: 0.9s"></span>
+          <span class="sticker sticker--flat st-ticket" style="--rot: -9deg; --d: 0.6s">El primero de <b>MUCHOS</b></span>
           <span class="vinyl"><i></i></span>
-          <div class="tape">
-            <div class="tape-track">
+          <div class="marquee">
+            <div class="marquee-track">
               @for (k of [1, 2, 3, 4, 5, 6, 7, 8]; track k) {
                 <span>Nuestro año · {{ D.anio }} ·</span>
               }
             </div>
           </div>
+        </div>
+      }
+      @if (n === 1) {
+        <div class="mix" aria-hidden="true">
+          <span class="grain"></span>
+          <span class="halftone"></span>
+          <span class="halftone halftone--bl"></span>
+          <span class="sticker sticker--flat st-star" style="--rot: 14deg; --d: 0.6s"></span>
+        </div>
+      }
+      @if (n === 2) {
+        <div class="mix" aria-hidden="true">
+          <span class="vj-paper"></span>
+          <span class="grain"></span>
+          <span class="halftone"></span>
+          <span class="halftone halftone--bl"></span>
+        </div>
+      }
+      @if (n === 6) {
+        <div class="mix" aria-hidden="true">
+          <span class="grain"></span>
+          <span class="halftone"></span>
+          <span class="halftone halftone--bl"></span>
+        </div>
+      }
+      @if (n === 5) {
+        <div class="mix" aria-hidden="true">
+          <span class="grain"></span>
+          <span class="halftone"></span>
+          <span class="halftone halftone--bl"></span>
+        </div>
+      }
+      @if (n === 4) {
+        <div class="mix" aria-hidden="true">
+          <span class="grain"></span>
+          <span class="halftone"></span>
+          <span class="halftone halftone--bl"></span>
+        </div>
+      }
+      @if (n === 3) {
+        <div class="mix" aria-hidden="true">
+          <span class="grain"></span>
+          <span class="halftone"></span>
+          <span class="halftone halftone--bl"></span>
+          @for (k of [0, 1, 2, 3, 4, 5, 6, 7]; track k) {
+            <span
+              class="km-print"
+              [style.left.%]="8 + k * 10"
+              [style.top.%]="82 - k * 10 + (k % 2 === 0 ? 3 : -3)"
+              [style.--rot]="(k % 2 === 0 ? 30 : 46) + 'deg'"
+              [style.--d]="0.3 + k * 0.35 + 's'"
+            ></span>
+          }
         </div>
       }
     </div>
@@ -45,19 +98,19 @@
       @case (0) {
         @if (started()) {
           <div class="cover">
-            <p class="kicker" style="--d: 0.05s">{{ PORTADA.kicker }}</p>
+            <p class="kicker pop" style="--d: 0.05s">{{ PORTADA.kicker }}</p>
             <div class="cover-title">
-              <svg class="doodle d-loop" viewBox="0 0 120 60" aria-hidden="true">
+              <svg class="scribble d-loop" viewBox="0 0 120 60" aria-hidden="true">
                 <path pathLength="1" d="M8 40 C 10 10, 60 2, 100 14 C 125 24, 100 52, 55 52 C 20 52, 8 36, 30 22" />
               </svg>
-              <svg class="doodle d-spark" viewBox="0 0 24 24" aria-hidden="true">
+              <svg class="scribble d-spark" viewBox="0 0 24 24" aria-hidden="true">
                 <path pathLength="1" d="M12 1 L12 23 M1 12 L23 12 M4 4 L20 20 M20 4 L4 20" />
               </svg>
               <h1>
-                <span class="t1" style="--d: 0.2s">{{ D.nombres }}</span>
-                <span class="t2" style="--d: 0.4s">{{ D.anio }}</span>
+                <span class="t1 pop" style="--d: 0.2s">{{ D.nombres }}</span>
+                <span class="t2 pop outline" style="--d: 0.4s">{{ D.anio }}</span>
               </h1>
-              <svg class="doodle d-wave" viewBox="0 0 160 24" aria-hidden="true">
+              <svg class="scribble d-wave" viewBox="0 0 160 24" aria-hidden="true">
                 <path pathLength="1" d="M4 14 C 20 2, 30 24, 48 12 S 78 2, 96 12 S 128 24, 156 8" />
               </svg>
             </div>
@@ -65,23 +118,47 @@
         }
       }
       @case (1) {
-        <div class="spo">
-          <p class="spo-head">{{ CANCIONES.kicker }}</p>
-          <div class="spo-now">
-            <div class="spo-cover spo-big">{{ D.canciones[0].e ?? CANCIONES.emojiPorDefecto }}</div>
-            <span class="spo-badge">{{ CANCIONES.etiquetaSuperEstrella }}</span>
+        <div class="spo" [style]="vars(1)">
+          <p class="spo-head pop" style="--d: 0.05s">{{ CANCIONES.kicker }}</p>
+          <div class="spo-now pop" style="--d: 0.15s; --pop-rot: 3deg; --pop-y: 24px">
+            <div class="spo-stage">
+              <span class="vinyl" aria-hidden="true"><i></i></span>
+              <div class="spo-clip">
+                <div class="spo-cut">
+                  <div class="spo-cover spo-big">{{ D.canciones[0].e ?? CANCIONES.emojiPorDefecto }}<span class="halftone" aria-hidden="true"></span></div>
+                </div>
+              </div>
+              <span class="tape spo-tape" style="--rot: -38deg; --tape-w: 70px" aria-hidden="true"></span>
+              <span class="spo-badge pop" style="--d: 0.5s; --pop-from: 0.2; --pop-rot: -90deg">{{ CANCIONES.etiquetaSuperEstrella }}</span>
+            </div>
             <h2 class="spo-title">{{ D.canciones[0].t }}</h2>
             <p class="spo-artist">{{ D.canciones[0].a }}</p>
-            <div class="spo-progress"><i></i></div>
+            <div class="spo-progress" aria-hidden="true"><i></i></div>
             <div class="spo-times"><span>1:12</span><span>-2:05</span></div>
             <div class="spo-ctrl" aria-hidden="true">
               <span>⏮</span><span class="spo-play">⏸</span><span>⏭</span>
             </div>
+            <div class="marquee" style="--rot: -2.5deg; --speed: 14s" aria-hidden="true">
+              <div class="marquee-track">
+                @for (m of [1, 2, 3, 4, 5, 6, 7, 8]; track m) {
+                  <span>{{ D.canciones[0].t }} ·</span>
+                }
+              </div>
+            </div>
           </div>
           <ol class="spo-list">
             @for (c of D.canciones.slice(1, 5); track c.t; let k = $index) {
-              <li [style.--d]="0.9 + k * 0.9 + 's'">
-                <span class="spo-cover spo-c{{ k }}">{{ k + 2 }}</span>
+              <li
+                class="pop"
+                style="--pop-y: 20px; --pop-from: 0.6"
+                [style.--d]="0.7 + k * 0.18 + 's'"
+                [style.--r]="k % 2 === 0 ? '-1.2deg' : '1.2deg'"
+                [style.--pop-rot]="k % 2 === 0 ? '-9deg' : '9deg'"
+              >
+                <span class="spo-num outline">{{ k + 2 }}</span>
+                <span class="spo-thumb" [style.--tr]="k % 2 === 0 ? '5deg' : '-5deg'" aria-hidden="true">
+                  <span class="spo-cover spo-c{{ k }}">{{ c.e ?? CANCIONES.emojis[0] }}</span>
+                </span>
                 <span class="spo-info">
                   <strong>{{ c.t }}</strong>
                   <span>{{ c.a }}</span>
@@ -92,66 +169,188 @@
         </div>
       }
       @case (2) {
-        <p class="kicker">{{ VIAJES.kicker }}</p>
-        <div class="map">
-          <svg viewBox="0 0 270 215" role="img" aria-label="Mapa de nuestros viajes">
-            <path class="map-land" [attr.d]="VIAJES.mapa.contorno" />
-            <circle class="map-dot map-origin" [attr.cx]="VIAJES.mapa.origen.x" [attr.cy]="VIAJES.mapa.origen.y" r="5" />
-            @for (d of VIAJES.mapa.tramos; track $index; let k = $index) {
-              <path class="map-route" [style.--d]="0.4 + k * 1.5 + 's'" [attr.d]="d" pathLength="1" />
-            }
+        <div class="vj" [style]="vars(2)">
+          <div class="vj-head">
+            <h1 class="vj-title outline pop" style="--d: 0.05s; --pop-y: 30px">{{ VIAJES.kicker }}</h1>
+            <svg class="scribble vj-scribble" viewBox="0 0 160 24" aria-hidden="true">
+              <path pathLength="1" d="M4 14 C 20 2, 30 24, 48 12 S 78 2, 96 12 S 128 24, 156 8" />
+            </svg>
+          </div>
+          <div class="map">
+            <svg viewBox="0 0 270 215" role="img" aria-label="Mapa de nuestros viajes">
+              <defs>
+                <pattern id="vj-ht" width="6" height="6" patternUnits="userSpaceOnUse">
+                  <circle cx="3" cy="3" r="1" fill="rgba(0,0,0,0.22)" />
+                </pattern>
+              </defs>
+              <path class="map-shadow" [attr.d]="VIAJES.mapa.contorno" />
+              <path class="map-land" [attr.d]="VIAJES.mapa.contorno" />
+              <path class="map-dots" [attr.d]="VIAJES.mapa.contorno" fill="url(#vj-ht)" />
+              <circle class="map-origin" [attr.cx]="VIAJES.mapa.origen.x" [attr.cy]="VIAJES.mapa.origen.y" r="5" />
+              @for (d of VIAJES.mapa.tramos; track $index; let k = $index) {
+                <path class="map-halo" [style.--d]="0.4 + k * 1.5 + 's'" [attr.d]="d" pathLength="1" />
+              }
+              @for (d of VIAJES.mapa.tramos; track $index; let k = $index) {
+                <path class="map-route" [style.--d]="0.4 + k * 1.5 + 's'" [attr.d]="d" pathLength="1" />
+              }
+              @for (f of VIAJES.mapa.flechas; track $index; let k = $index) {
+                <path
+                  class="map-arrow"
+                  [style.--d]="1 + k * 1.5 + 's'"
+                  [attr.transform]="'translate(' + f.x + ' ' + f.y + ') rotate(' + f.ang + ')'"
+                  d="M -4.5 -4 L 4.5 0 L -4.5 4 Z"
+                />
+              }
+              @for (p of VIAJES.mapa.paradas; track p.nombre; let k = $index) {
+                <g class="map-stop" [style.--d]="1.6 + k * 1.5 + 's'" [style.transform-origin]="p.x + 'px ' + p.y + 'px'">
+                  <circle class="map-pin-sh" [attr.cx]="p.x + 1.5" [attr.cy]="p.y + 2" r="8.5" />
+                  <circle class="map-pin" [attr.cx]="p.x" [attr.cy]="p.y" r="8.5" />
+                  <text class="map-pin-n" [attr.x]="p.x" [attr.y]="p.y">{{ k + 1 }}</text>
+                  <text class="map-pin-e" [attr.x]="p.x" [attr.y]="p.y - 14">{{ p.emoji }}</text>
+                </g>
+              }
+            </svg>
+          </div>
+          <div class="polaroids">
             @for (p of VIAJES.mapa.paradas; track p.nombre; let k = $index) {
-              <circle class="map-dot map-stop" [style.--d]="1.6 + k * 1.5 + 's'" [attr.cx]="p.x" [attr.cy]="p.y" r="5" />
+              <figure class="polaroid" [style.--d]="1.7 + k * 1.5 + 's'" [style.--r]="k % 2 === 0 ? '-4deg' : '4deg'">
+                <span class="tape polaroid-tape" [style.--rot]="k % 2 === 0 ? '-6deg' : '5deg'" style="--tape-w: 38px" aria-hidden="true"></span>
+                <div class="polaroid-img">
+                  @if (p.foto) {
+                    <img [src]="p.foto" [alt]="p.nombre" loading="lazy" />
+                  } @else {
+                    <span>{{ p.emoji }}</span>
+                  }
+                </div>
+                <figcaption>{{ VIAJES.icono }} {{ p.pie }}</figcaption>
+              </figure>
             }
-          </svg>
-        </div>
-        <div class="polaroids">
-          @for (p of VIAJES.mapa.paradas; track p.nombre; let k = $index) {
-            <figure class="polaroid" [style.--d]="1.7 + k * 1.5 + 's'" [style.--r]="k % 2 === 0 ? '-4deg' : '4deg'">
-              <div class="polaroid-img">
-                @if (p.foto) {
-                  <img [src]="p.foto" [alt]="p.nombre" loading="lazy" />
-                } @else {
-                  <span>{{ p.emoji }}</span>
+          </div>
+          <div class="vj-tape-wrap" aria-hidden="true">
+            <div class="marquee" style="--rot: -2deg; --speed: 20s">
+              <div class="marquee-track">
+                @for (m of [1, 2, 3, 4, 5, 6, 7, 8]; track m) {
+                  <span>
+                    {{ VIAJES.mapa.origen.nombre }}
+                    @for (q of VIAJES.mapa.paradas; track q.nombre) {
+                      → {{ q.nombre }}
+                    }
+                    ·
+                  </span>
                 }
               </div>
-              <figcaption>{{ VIAJES.icono }} {{ p.pie }}</figcaption>
-            </figure>
-          }
+            </div>
+          </div>
         </div>
       }
       @case (3) {
-        <p class="kicker">{{ KM.kicker }}</p>
-        <h1 class="count">{{ count() }}</h1>
-        <p class="sub">{{ KM.unidad }}</p>
+        <div class="km" [style]="vars(3)">
+          <p class="kicker km-kicker pop" style="--d: 0.05s">{{ KM.kicker }}</p>
+          <div class="km-stage" [style.--p]="D.km > 0 ? count() / D.km : 1">
+            <svg class="scribble km-track" viewBox="0 0 300 200" aria-hidden="true">
+              <path class="km-lane" d="M90 24 H210 A76 76 0 0 1 210 176 H90 A76 76 0 0 1 90 24 Z" />
+              <path class="km-lane" d="M90 38 H210 A62 62 0 0 1 210 162 H90 A62 62 0 0 1 90 38 Z" />
+              <path pathLength="1" d="M90 24 H210 A76 76 0 0 1 210 176 H90 A76 76 0 0 1 90 24 Z" />
+              <circle class="km-dot" cx="0" cy="0" r="6.5" />
+            </svg>
+            <h1 class="km-num count" [attr.aria-label]="count() + ' ' + KM.unidad">
+              <span class="km-out outline" aria-hidden="true">{{ count() }}</span>
+              <span class="km-fillwrap" aria-hidden="true">
+                <span class="km-fill outline">{{ count() }}</span>
+              </span>
+            </h1>
+            <span class="sticker km-unit pop" style="--rot: 8deg; --d: 0.4s; --pop-from: 0.2; --pop-rot: -40deg">{{ KM.unidad }}</span>
+          </div>
+          <div class="marquee km-marquee" style="--rot: 3deg; --speed: 12s" aria-hidden="true">
+            <div class="marquee-track">
+              @for (m of [1, 2, 3, 4, 5, 6, 7, 8]; track m) {
+                <span>Corriendo juntos · {{ KM.unidad }} ·</span>
+              }
+            </div>
+          </div>
+        </div>
       }
       @case (4) {
-        <p class="kicker">{{ TIKTOK.kicker }}</p>
-        <h1 class="count">{{ count() }}</h1>
-        <p class="sub">{{ TIKTOK.unidad }}</p>
-        <div class="streak" [style]="vars(4)" aria-hidden="true">
-          @for (d of days; track d) {
-            <i [class.on]="d < count()"></i>
-          }
+        <div class="tk" [style]="vars(4)">
+          <p class="kicker tk-kicker pop" style="--d: 0.05s">{{ TIKTOK.kicker }}</p>
+          <div class="tk-stage">
+            <h1 class="count tk-num" [attr.data-t]="count()">{{ count() }}</h1>
+            <span class="sticker tk-flame pop stop-motion" style="--rot: 10deg; --d: 0.3s; --pop-from: 0.2; --pop-rot: -30deg" aria-hidden="true">🔥</span>
+          </div>
+          <div class="tk-msg">
+            <svg class="scribble tk-scribble" viewBox="0 0 160 24" aria-hidden="true">
+              <path pathLength="1" d="M4 14 C 20 2, 30 24, 48 12 S 78 2, 96 12 S 128 24, 156 8" />
+            </svg>
+          </div>
+          <div class="marquee tk-marquee" style="--rot: -3deg; --speed: 12s" aria-hidden="true">
+            <div class="marquee-track">
+              @for (m of [1, 2, 3, 4, 5, 6, 7, 8]; track m) {
+                <span>Día {{ count() }} ·</span>
+              }
+            </div>
+          </div>
+          <span class="tk-scan" aria-hidden="true"></span>
+          <div class="streak" aria-hidden="true">
+            @for (d of days; track d) {
+              <i [class.on]="d < count()" [class.last]="d === count() - 1"></i>
+            }
+          </div>
         </div>
       }
       @case (5) {
-        <p class="kicker">{{ TEST.kicker }}</p>
-        <app-quiz (unlocked)="onUnlocked()" />
+        <div class="qz-head" [style]="vars(5)">
+          <p class="kicker qz-kicker outline pop" style="--d: 0.05s; --pop-y: 24px">{{ TEST.kicker }}</p>
+          <span class="sticker qz-tag pop" style="--rot: 8deg; --d: 0.4s; --pop-from: 0.2; --pop-rot: -40deg">{{ TEST.etiqueta }}</span>
+        </div>
+        <app-quiz [style]="vars(5)" (unlocked)="onUnlocked()" />
       }
       @case (6) {
-        <p class="kicker">{{ REGALO.kicker }}</p>
-        <div class="ticket" [style]="vars(6)">
-          <div class="ticket-main">
-            <span class="ticket-label">{{ REGALO.etiquetaVale }}</span>
-            <h2>{{ D.regalo }}</h2>
+        <div class="rg" [style]="vars(6)">
+          <div class="rg-band rg-band--top" aria-hidden="true">
+            <div class="marquee" style="--rot: -3deg; --speed: 14s">
+              <div class="marquee-track">
+                @for (m of [1, 2, 3, 4, 5, 6, 7, 8]; track m) {
+                  <span>{{ REGALO.titulo }} ·</span>
+                }
+              </div>
+            </div>
           </div>
-          <div class="ticket-stub">
-            <span>{{ D.nombres }}</span>
-            <span>{{ D.anio }}</span>
+          <p class="kicker rg-kicker pop" style="--d: 0.05s">{{ REGALO.kicker }}</p>
+          <h1 class="rg-title outline pop" style="--d: 0.15s; --pop-y: 30px" [attr.aria-label]="REGALO.titulo">
+            <span aria-hidden="true">Feliz</span>
+            <span aria-hidden="true">aniversario</span>
+          </h1>
+          <div class="rg-box">
+            <div class="ticket">
+              <div class="ticket-main">
+                <span class="ticket-label">{{ REGALO.etiquetaVale }}</span>
+                <h2>{{ D.regalo }}</h2>
+                <span class="rg-shine" aria-hidden="true"></span>
+              </div>
+              <div class="ticket-stub">
+                <div class="rg-names">
+                  <span>{{ D.nombres }}</span>
+                  <span>{{ D.anio }}</span>
+                </div>
+                <svg class="rg-bars" viewBox="0 0 120 22" preserveAspectRatio="none" aria-hidden="true">
+                  <line x1="0" y1="11" x2="120" y2="11" stroke-dasharray="2 1 1 2 3 1 1 1 2 2 1 3 2 1 1 2 1 1 3 2 1 2 2 1 1 3 1 2 1 1 2 3 1 1 2 1 3 1 2 2 1 1 1 3 2 1 2 1" />
+                </svg>
+                <span class="rg-serial" aria-hidden="true">Nº {{ D.anio }}-0001</span>
+              </div>
+            </div>
+            <span class="stamp rg-stamp" style="--rot: -9deg" aria-hidden="true">Canjeable</span>
+          </div>
+          <button type="button" class="again" (click)="go(0)">{{ REGALO.botonVolver }}</button>
+          <div class="rg-band rg-band--bot" aria-hidden="true">
+            <div class="marquee" style="--rot: 3deg; --speed: 14s">
+              <div class="marquee-track">
+                @for (m of [1, 2, 3, 4, 5, 6, 7, 8]; track m) {
+                  <span>{{ REGALO.titulo }} ·</span>
+                }
+              </div>
+            </div>
           </div>
         </div>
-        <button type="button" class="again" (click)="go(0)">{{ REGALO.botonVolver }}</button>
       }
     }
   </section>

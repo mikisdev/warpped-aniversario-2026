@@ -2,7 +2,7 @@
 import { Cancion, Paleta } from './tipos';
 
 export const CANCIONES = {
-  kicker: 'Canciones del año',
+  kicker: 'Nuestra playlist',
   etiquetaSuperEstrella: 'Súper estrella',
   emojiPorDefecto: '⭐', // se usa si la canción nº 1 no tiene emoji
   // Audio de fondo (canción súper estrella). Pon el fichero en public/audio/ (p. ej. super-estrella.mp3).
@@ -18,5 +18,5 @@ export const CANCIONES = {
     { t: 'Canción número cinco', a: 'Artista Cinco' },
   ] as Cancion[],
   paleta: ['#0b1f3a', '#0f5c6e', '#1ed6a0', '#3a7bff', '#ffd24f'] as Paleta,
-  emojis: ['🎵', '🎧', '⭐'],
+  emojis: ['🎵', '🎧', '⭐'], // solo se usa emojis[0] como respaldo de las miniaturas de la lista
 };
