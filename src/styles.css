@@ -1245,6 +1245,129 @@ app-quiz { display: block; width: 100%; min-width: 0; }
   .rg-shine { display: none; }
 }
 
+/* ===== Carrera destacada (pantalla 4): suspense + postal — usa el KIT MIXTAPE ===== */
+.ca { position: static; display: block; width: 100%; min-width: 0; overflow: hidden; padding: 6px 0; text-align: center; }
+
+/* Fase 1: texto de suspense a pantalla completa; sale con un movimiento rápido (transform + opacity) */
+.ca-intro {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  align-content: center;
+  padding:
+    calc(env(safe-area-inset-top) + 48px)
+    max(24px, env(safe-area-inset-right))
+    calc(env(safe-area-inset-bottom) + 24px)
+    max(24px, env(safe-area-inset-left));
+  overflow: hidden;
+  background: var(--a);
+  color: #fff;
+  text-align: left;
+  animation: ca-out 0.4s cubic-bezier(0.6, 0, 1, 0.6) var(--out, 3.2s) forwards;
+}
+@keyframes ca-out { to { transform: translateY(-110%) rotate(-3deg); opacity: 0; } }
+.ca-intro .marquee { position: absolute; left: -10%; top: 46%; width: 120%; opacity: 0.18; box-shadow: none; }
+.ca-intro .marquee-track { font-size: 2.4rem; }
+.ca-suspense {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.05em 0.28em;
+  margin: 0;
+  font-family: 'Arial Black', 'Segoe UI Black', system-ui, sans-serif;
+  font-size: clamp(2.1rem, 11.5vw, 3.4rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.5);
+  overflow-wrap: anywhere;
+}
+.ca-w { position: relative; display: inline-block; --pop-y: 16px; --pop-from: 0.5; --pop-dur: 0.6s; }
+.ca-key { color: var(--m2); }
+.ca-under { left: 0; bottom: -0.12em; width: 100%; height: 0.3em; --sw: 3; stroke: var(--m1); }
+.ca-star {
+  top: 12%;
+  right: 8%;
+  width: 56px;
+  aspect-ratio: 1;
+  background: var(--m2);
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  animation: mx-pop 0.7s var(--spring) var(--d, 0s) both, ca-star-spin 3s steps(8) infinite;
+}
+@keyframes ca-star-spin { to { rotate: 360deg; } }
+
+/* Fase 2 */
+.ca-main { display: grid; gap: 12px; justify-items: center; min-width: 0; }
+.ca-tag { position: static; padding: 3px 12px; color: var(--ink); font-size: 0.75rem; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase; background: var(--m2); }
+.slide .ca .ca-title {
+  font-family: 'Arial Black', 'Segoe UI Black', system-ui, sans-serif;
+  font-size: clamp(1.9rem, 11vw, 3rem);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  --stroke: 2px;
+}
+.ca-wrap { position: relative; width: 100%; padding: 20px 0 22px; }
+.ca-postal {
+  position: relative;
+  margin: 0;
+  padding: 10px 10px 8px;
+  border: 4px solid #fff;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--hard-shadow);
+  rotate: -2deg;
+  text-align: left;
+}
+.ca-tape { top: -14px; left: calc(50% - 38px); z-index: 2; }
+.ca-photo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--m1), var(--m3));
+  border: 2px solid var(--ink);
+}
+.ca-photo img { width: 100%; height: 100%; object-fit: cover; }
+.ca-ph { font-size: 4rem; }
+.ca-km { position: absolute; left: 8px; bottom: 8px; background: var(--paper); color: #c4122f; font-size: 1.1rem; opacity: 1; box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.5); }
+.ca-pie { margin-top: 6px; font-family: 'Segoe Script', 'Bradley Hand', 'Comic Sans MS', cursive; font-size: 1.15rem; font-weight: 700; transform: rotate(-1deg); overflow-wrap: anywhere; }
+/* Sello postal con borde dentado */
+.ca-postage {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 54px;
+  background: #fff;
+  clip-path: polygon(0 0, 8% 4%, 16% 0, 24% 4%, 32% 0, 40% 4%, 48% 0, 56% 4%, 64% 0, 72% 4%, 80% 0, 88% 4%, 96% 0, 100% 8%, 96% 16%, 100% 24%, 96% 32%, 100% 40%, 96% 48%, 100% 56%, 96% 64%, 100% 72%, 96% 80%, 100% 88%, 96% 100%, 88% 96%, 80% 100%, 72% 96%, 64% 100%, 56% 96%, 48% 100%, 40% 96%, 32% 100%, 24% 96%, 16% 100%, 8% 96%, 0 100%, 4% 92%, 0 84%, 4% 76%, 0 68%, 4% 60%, 0 52%, 4% 44%, 0 36%, 4% 28%, 0 20%, 4% 12%);
+}
+.ca-postage > span { display: grid; place-items: center; width: 34px; height: 44px; background: var(--m2); font-size: 1.3rem; }
+/* Matasellos circular con líneas onduladas */
+.ca-cancel { position: absolute; top: 6px; right: 40px; z-index: 3; width: 108px; height: auto; overflow: visible; fill: none; stroke: #1b1b1b; stroke-width: 1.6; stroke-linecap: round; opacity: 0.85; pointer-events: none; }
+.ca-cancel text { fill: #1b1b1b; stroke: none; font-size: 7px; font-weight: 900; letter-spacing: 0.04em; }
+.ca-arc { stroke: none; }
+.ca-chips { display: contents; }
+.ca-chip { padding: 3px 10px; color: var(--ink); font-size: 0.8rem; font-weight: 900; z-index: 4; }
+.ca-time { top: 0; left: 0; }
+.ca-date { bottom: 0; right: 0; }
+.ca-bib { bottom: 0; left: 0; padding: 4px 14px; border-radius: 4px; background: #fff; font-size: 1.1rem; letter-spacing: 0.08em; font-variant-numeric: tabular-nums; }
+.slide .ca .ca-band { align-self: stretch; margin: 4px -16px 0; }
+.ca .marquee-track { font-size: 0.85rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ca-star { animation: none; }
+  .ca-intro { animation: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .blob, .shine { animation: none; }
   .shine { display: none; }

@@ -1,5 +1,6 @@
 import { Component, OnDestroy, signal, viewChild } from '@angular/core';
 import { CANCIONES } from './constants/canciones.constants';
+import { CARRERA } from './constants/carrera.constants';
 import { KM } from './constants/km.constants';
 import { PORTADA } from './constants/portada.constants';
 import { REGALO } from './constants/regalo.constants';
@@ -10,8 +11,11 @@ import { D, PALETTES } from './data';
 import { Fx } from './fx';
 import { Quiz } from './quiz';
 
-const QI = 5; // pantalla del test
-const GI = 6; // pantalla del regalo
+const KI = 3; // pantalla de kilómetros (contador)
+const CI = 4; // pantalla de la carrera destacada (fase 1 → fase 2)
+const TI = 5; // pantalla de la racha de TikTok (contador)
+const QI = 6; // pantalla del test
+const GI = 7; // pantalla del regalo
 
 @Component({
   selector: 'app-root',
@@ -25,26 +29,53 @@ export class App implements OnDestroy {
   readonly CANCIONES = CANCIONES;
   readonly VIAJES = VIAJES;
   readonly KM = KM;
+  readonly CARRERA = CARRERA;
   readonly TIKTOK = TIKTOK;
   readonly TEST = TEST;
   readonly REGALO = REGALO;
+  readonly CI = CI;
   readonly QI = QI;
   readonly GI = GI;
-  readonly screens = [0, 1, 2, 3, 4, 5, 6];
+  readonly screens = [0, 1, 2, 3, 4, 5, 6, 7];
   readonly days = Array.from({ length: TIKTOK.diasCuadricula }, (_, k) => k);
 
   readonly i = signal(0);
   readonly unlocked = signal(false);
   readonly started = signal(false); // pantalla «Toca para empezar»
 
-  readonly count = signal(0); // contador animado de las pantallas 3 y 4
+  readonly count = signal(0); // contador animado de las pantallas de km y TikTok
+  readonly fase = signal<1 | 2>(1); // pantalla de la carrera: 1 = suspense, 2 = postal
   private readonly fx = viewChild(Fx);
   private raf = 0;
+  private faseTimer?: ReturnType<typeof setTimeout>;
   private audio?: HTMLAudioElement;
 
   ngOnDestroy(): void {
     cancelAnimationFrame(this.raf);
+    this.clearFase();
     this.audio?.pause();
+  }
+
+  private clearFase(): void {
+    if (this.faseTimer !== undefined) {
+      clearTimeout(this.faseTimer);
+      this.faseTimer = undefined;
+    }
+  }
+
+  // Al entrar en la pantalla de la carrera: fase 1 y, pasado el tiempo, fase 2.
+  // Con prefers-reduced-motion se salta la fase 1.
+  private startFase(): void {
+    this.clearFase();
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      this.fase.set(2);
+      return;
+    }
+    this.fase.set(1);
+    this.faseTimer = setTimeout(() => {
+      this.faseTimer = undefined;
+      this.fase.set(2);
+    }, CARRERA.introDuracionMs);
   }
 
   // El toque del usuario desbloquea el audio (política de autoplay de los navegadores)
@@ -91,12 +122,17 @@ export class App implements OnDestroy {
       return; // candado: no se llega al regalo sin acertar el test
     }
     this.i.set(t);
-    if (t === 3) {
+    if (t === KI) {
       this.animateCount(D.km);
-    } else if (t === 4) {
+    } else if (t === TI) {
       this.animateCount(D.tiktok);
     } else {
       cancelAnimationFrame(this.raf);
+    }
+    if (t === CI) {
+      this.startFase();
+    } else {
+      this.clearFase();
     }
     if (t === GI) {
       setTimeout(() => this.fx()?.burst(REGALO.confeti.cantidad), 300);

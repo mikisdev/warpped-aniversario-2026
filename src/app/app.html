@@ -45,6 +45,13 @@
           <span class="halftone halftone--bl"></span>
         </div>
       }
+      @if (n === 7) {
+        <div class="mix" aria-hidden="true">
+          <span class="grain"></span>
+          <span class="halftone"></span>
+          <span class="halftone halftone--bl"></span>
+        </div>
+      }
       @if (n === 6) {
         <div class="mix" aria-hidden="true">
           <span class="grain"></span>
@@ -271,7 +278,85 @@
         </div>
       }
       @case (4) {
-        <div class="tk" [style]="vars(4)">
+        <div class="ca" [style]="vars(4)">
+          @if (fase() === 1) {
+            <div class="ca-intro" [style.--out]="CARRERA.introDuracionMs - 400 + 'ms'">
+              <span class="grain" aria-hidden="true"></span>
+              <span class="halftone" aria-hidden="true"></span>
+              <span class="halftone halftone--bl" aria-hidden="true"></span>
+              <div class="marquee ca-marq" style="--rot: -8deg; --speed: 18s" aria-hidden="true">
+                <div class="marquee-track">
+                  @for (m of [1, 2, 3, 4, 5, 6, 7, 8]; track m) {
+                    <span>Esta carrera ·</span>
+                  }
+                </div>
+              </div>
+              <span class="sticker sticker--flat ca-star" style="--rot: 12deg; --d: 1.6s; --steps-dur: 0.9s" aria-hidden="true"></span>
+              <p class="ca-suspense" [attr.aria-label]="CARRERA.introTexto.join(' ')">
+                @for (w of CARRERA.introTexto; track $index; let k = $index) {
+                  <span class="ca-w pop" aria-hidden="true" [class.ca-key]="w === CARRERA.introPalabraClave" [style.--d]="0.15 + k * 0.17 + 's'">
+                    {{ w }}
+                    @if (w === CARRERA.introPalabraClave) {
+                      <svg class="scribble ca-under" viewBox="0 0 100 12" preserveAspectRatio="none" [style.--d]="0.5 + k * 0.17 + 's'">
+                        <path pathLength="1" d="M2 7 C 20 1, 30 11, 50 6 S 80 2, 98 7" />
+                      </svg>
+                    }
+                  </span>
+                }
+              </p>
+            </div>
+          } @else {
+            <div class="ca-main">
+              <span class="sticker ca-tag pop" style="--rot: -4deg; --d: 0.05s; --pop-from: 0.3">{{ CARRERA.etiqueta }}</span>
+              <h1 class="ca-title outline pop" style="--d: 0.15s; --pop-y: 30px">{{ CARRERA.titulo }}</h1>
+              <div class="ca-wrap">
+                <figure class="ca-postal pop" style="--d: 0.4s; --pop-y: -90px; --pop-from: 1.5; --pop-rot: 9deg; --pop-dur: 0.9s">
+                  <span class="tape ca-tape" style="--rot: -8deg; --tape-w: 76px" aria-hidden="true"></span>
+                  <div class="ca-photo">
+                    @if (CARRERA.foto) {
+                      <img [src]="CARRERA.foto" [alt]="CARRERA.fotoAlt" loading="eager" decoding="async" />
+                    } @else {
+                      <span class="ca-ph" role="img" [attr.aria-label]="CARRERA.fotoAlt">{{ CARRERA.emojiPlaceholder }}</span>
+                    }
+                    <span class="stamp ca-km pop" style="--rot: -9deg; --d: 1.5s; --pop-from: 2.4; --pop-y: -26px; --pop-rot: 0deg; --pop-dur: 0.5s">
+                      {{ CARRERA.distancia }} {{ CARRERA.unidad }}
+                    </span>
+                  </div>
+                  <figcaption class="ca-pie">{{ CARRERA.pie }}</figcaption>
+                  <span class="ca-postage" aria-hidden="true"><span>{{ CARRERA.emojiPlaceholder }}</span></span>
+                  <svg class="ca-cancel" viewBox="0 0 130 70" aria-hidden="true">
+                    <circle cx="35" cy="35" r="26" />
+                    <circle cx="35" cy="35" r="12" />
+                    <path id="ca-arc" class="ca-arc" d="M 16 35 a 19 19 0 1 1 38 0 a 19 19 0 1 1 -38 0" />
+                    <text><textPath href="#ca-arc" startOffset="0">{{ CARRERA.matasellos }} · {{ D.anio }}</textPath></text>
+                    <path d="M 66 24 q 7 -6 14 0 t 14 0 t 14 0 t 14 0" />
+                    <path d="M 66 36 q 7 -6 14 0 t 14 0 t 14 0 t 14 0" />
+                    <path d="M 66 48 q 7 -6 14 0 t 14 0 t 14 0 t 14 0" />
+                  </svg>
+                </figure>
+                <div class="ca-chips">
+                  @if (CARRERA.tiempo) {
+                    <span class="sticker ca-chip ca-time pop" style="--rot: -5deg; --d: 1.2s; --pop-from: 0.3">⏱ {{ CARRERA.tiempo }}</span>
+                  }
+                  <span class="sticker ca-chip ca-date pop" style="--rot: 4deg; --d: 1.35s; --pop-from: 0.3">📅 {{ CARRERA.fecha }}</span>
+                  @if (CARRERA.dorsal) {
+                    <span class="sticker ca-chip ca-bib pop" style="--rot: -3deg; --d: 1.5s; --pop-from: 0.3">{{ CARRERA.dorsal }}</span>
+                  }
+                </div>
+              </div>
+              <div class="marquee ca-band" style="--rot: -3deg; --speed: 16s" aria-hidden="true">
+                <div class="marquee-track">
+                  @for (m of [1, 2, 3, 4, 5, 6, 7, 8]; track m) {
+                    <span>{{ CARRERA.titulo }} ·</span>
+                  }
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      }
+      @case (5) {
+        <div class="tk" [style]="vars(5)">
           <p class="kicker tk-kicker pop" style="--d: 0.05s">{{ TIKTOK.kicker }}</p>
           <div class="tk-stage">
             <h1 class="count tk-num" [attr.data-t]="count()">{{ count() }}</h1>
@@ -297,15 +382,15 @@
           </div>
         </div>
       }
-      @case (5) {
-        <div class="qz-head" [style]="vars(5)">
+      @case (6) {
+        <div class="qz-head" [style]="vars(6)">
           <p class="kicker qz-kicker outline pop" style="--d: 0.05s; --pop-y: 24px">{{ TEST.kicker }}</p>
           <span class="sticker qz-tag pop" style="--rot: 8deg; --d: 0.4s; --pop-from: 0.2; --pop-rot: -40deg">{{ TEST.etiqueta }}</span>
         </div>
-        <app-quiz [style]="vars(5)" (unlocked)="onUnlocked()" />
+        <app-quiz [style]="vars(6)" (unlocked)="onUnlocked()" />
       }
-      @case (6) {
-        <div class="rg" [style]="vars(6)">
+      @case (7) {
+        <div class="rg" [style]="vars(7)">
           <div class="rg-band rg-band--top" aria-hidden="true">
             <div class="marquee" style="--rot: -3deg; --speed: 14s">
               <div class="marquee-track">

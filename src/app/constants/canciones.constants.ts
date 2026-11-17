@@ -13,9 +13,9 @@ export const CANCIONES = {
   lista: [
     { t: 'Super Estrella', a: 'Aitana', e: '⭐' },
     { t: 'Flaca', a: 'Andrés Calamaro' },
-    { t: 'Canción número tres', a: 'Artista Tres' },
-    { t: 'Canción número cuatro', a: 'Artista Cuatro' },
-    { t: 'Canción número cinco', a: 'Artista Cinco' },
+    { t: 'Malboro', a: 'Foyone' },
+    { t: 'Circles', a: 'Post Malone' },
+    { t: 'Ay Ay Ay', a: 'CA7RIEL & Paco Amoroso' },
   ] as Cancion[],
   paleta: ['#0b1f3a', '#0f5c6e', '#1ed6a0', '#3a7bff', '#ffd24f'] as Paleta,
   emojis: ['🎵', '🎧', '⭐'], // solo se usa emojis[0] como respaldo de las miniaturas de la lista
