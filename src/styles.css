@@ -588,7 +588,7 @@ app-fx canvas { display: block; }
   background: linear-gradient(135deg, #f6d365, #fda085);
   font-size: 1.7rem;
 }
-.polaroid-img img { width: 100%; height: 100%; object-fit: cover; }
+.polaroid-img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
 .polaroid figcaption { margin-top: 5px; font-size: 0.68rem; font-weight: 600; overflow-wrap: anywhere; }
 /* Se pega: llega grande y girada, rebota al asentarse; luego un paso a saltos (propiedad rotate) */
 @keyframes polaroid-in {

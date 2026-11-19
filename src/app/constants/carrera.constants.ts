@@ -34,7 +34,7 @@ export const CARRERA: Carrera = {
   unidad: 'km',
   tiempo: '2:05:30', // EJEMPLO
   dorsal: '1234', // EJEMPLO
-  // foto: '/fotos/media-sevilla.jpg', // EJEMPLO: poner la foto real en public/fotos/
+  foto: '/img/viaje-corunia.jpg', // EJEMPLO: foto real en public/img/ (en la URL no va «public»)
   fotoAlt: 'Nosotros en la meta de la Media Maratón de Sevilla', // EJEMPLO
   emojiPlaceholder: '🏃',
   pie: 'Tiembla kepechuga', // EJEMPLO
