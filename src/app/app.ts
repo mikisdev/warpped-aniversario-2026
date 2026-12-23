@@ -170,6 +170,9 @@ export class App implements OnInit, OnDestroy {
   }
 
   go(n: number): void {
+    if (!this.started()) {
+      return; // durante la precarga / pantalla de inicio no se puede navegar
+    }
     const t = Math.max(0, Math.min(GI, n));
     if (t >= GI && !this.unlocked()) {
       return; // candado: no se llega al regalo sin acertar el test
@@ -202,6 +205,9 @@ export class App implements OnInit, OnDestroy {
   }
 
   tap(e: MouseEvent): void {
+    if (!this.started()) {
+      return; // el toque atraviesa el overlay de carga: se ignora
+    }
     const t = e.target as HTMLElement;
     if (t.closest('.quiz') || t.closest('button')) {
       return;
