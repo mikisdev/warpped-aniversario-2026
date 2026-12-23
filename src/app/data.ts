@@ -4,6 +4,7 @@
 import { CANCIONES } from './constants/canciones.constants';
 import { CARRERA } from './constants/carrera.constants';
 import { KM } from './constants/km.constants';
+import { RECUERDOS } from './constants/recuerdos.constants';
 import { PORTADA } from './constants/portada.constants';
 import { REGALO } from './constants/regalo.constants';
 import { TEST } from './constants/test.constants';
@@ -26,11 +27,12 @@ export const D: Datos = {
 
 export const QUIZ: Pregunta[] = TEST.preguntas;
 
-// Una paleta por pantalla (0..7)
+// Una paleta por pantalla (0..8)
 export const PALETTES: PorPantalla<Paleta> = [
   PORTADA.paleta,
   CANCIONES.paleta,
   VIAJES.paleta,
+  RECUERDOS.paleta,
   KM.paleta,
   CARRERA.paleta,
   TIKTOK.paleta,

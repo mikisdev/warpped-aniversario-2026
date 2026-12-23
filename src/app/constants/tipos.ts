@@ -26,5 +26,5 @@ export interface Pregunta {
 // [fondoA, fondoB, mancha1, mancha2, mancha3]
 export type Paleta = [string, string, string, string, string];
 
-// Una entrada por pantalla (0..7)
-export type PorPantalla<T> = [T, T, T, T, T, T, T, T];
+// Una entrada por pantalla (0..8)
+export type PorPantalla<T> = [T, T, T, T, T, T, T, T, T];

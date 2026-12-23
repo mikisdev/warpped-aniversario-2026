@@ -23,18 +23,18 @@ export interface Carrera {
 }
 
 export const CARRERA: Carrera = {
-  introTexto: ['Ha', 'habido', 'una', 'carrera', 'que', 'ha', 'destacado', 'por', 'encima', 'de', 'todas', 'las', 'otras'],
+  introTexto: ['Pero', 'hubo', 'una', 'carrera', 'que', 'fue', 'la', 'más', 'especial', '(gané yo)'],
   introPalabraClave: 'destacado',
   introDuracionMs: 3600,
   titulo: 'Media Maratón de Sevilla', // EJEMPLO
   etiqueta: 'Carrera destacada',
   lugar: 'Sevilla', // EJEMPLO
-  fecha: '23 feb 2025', // EJEMPLO
+  fecha: '13 dic 2026', // EJEMPLO
   distancia: '21,1', // EJEMPLO
   unidad: 'km',
-  tiempo: '2:05:30', // EJEMPLO
-  dorsal: '1234', // EJEMPLO
-  foto: '/img/viaje-corunia.jpg', // EJEMPLO: foto real en public/img/ (en la URL no va «public»)
+  tiempo: '2:21:12', // EJEMPLO
+  dorsal: '20599', // EJEMPLO
+  foto: '/img/foto-media-1.jpg', // EJEMPLO: foto real en public/img/ (en la URL no va «public»)
   fotoAlt: 'Nosotros en la meta de la Media Maratón de Sevilla', // EJEMPLO
   emojiPlaceholder: '🏃',
   pie: 'Tiembla kepechuga', // EJEMPLO

@@ -5,7 +5,7 @@ export const REGALO = {
   kicker: 'Regalo desbloqueado',
   titulo: 'Feliz aniversario',
   etiquetaVale: '🎟️ Vale por',
-  premio: 'Una cena para dos',
+  premio: 'Dos entradas para Foyone',
   botonVolver: 'Volver a verlo',
   confeti: {
     cantidad: 60,

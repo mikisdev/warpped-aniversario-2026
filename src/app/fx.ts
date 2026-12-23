@@ -59,6 +59,16 @@ export class Fx implements AfterViewInit, OnDestroy {
     window.removeEventListener('resize', this.onResize);
   }
 
+  // Prerenderiza los sprites del confeti (todos los emojis y tamaños posibles: 16..32 px en pasos de 4)
+  // para que el primer burst no tenga que dibujarlos
+  calentar(): void {
+    for (const e of CONFETI) {
+      for (let s = 16; s <= 32; s += 4) {
+        this.sprite(e, s);
+      }
+    }
+  }
+
   burst(n: number): void {
     if (!this.raf) {
       this.zone.runOutsideAngular(() => {

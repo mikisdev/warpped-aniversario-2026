@@ -45,10 +45,10 @@ const CONTORNO =
 const ORIGEN = { nombre: 'Cáceres', ...p(-6.37, 39.47) };
 const PARADAS: Parada[] = [
   // EJEMPLO: la misma foto en todas las paradas; sustituir por la real de cada viaje
-  { nombre: 'Islantilla', ...p(-7.2, 37.2), emoji: '🏖️', pie: 'Islantilla', foto: '/img/viaje-corunia.jpg' },
+  { nombre: 'Islantilla', ...p(-7.2, 37.2), emoji: '🏖️', pie: 'Islantilla', foto: '/img/viaje-islantilla.jpg' },
   { nombre: 'A Coruña', ...p(-8.4, 43.37), emoji: '🌊', pie: 'A Coruña', foto: '/img/viaje-corunia.jpg' },
-  { nombre: 'Lisboa', ...p(-9.14, 38.72), emoji: '🚋', pie: 'Lisboa', foto: '/img/viaje-corunia.jpg' },
-  { nombre: 'Granada', ...p(-3.6, 37.18), emoji: '🏰', pie: 'Granada', foto: '/img/viaje-corunia.jpg' },
+  { nombre: 'Lisboa', ...p(-9.14, 38.72), emoji: '🚋', pie: 'Lisboa', foto: '/img/viaje-lisboa.jpg' },
+  { nombre: 'Granada', ...p(-3.6, 37.18), emoji: '🏰', pie: 'Granada', foto: '/img/viaje-granada.jpg' },
 ];
 
 // Un tramo por parada: origen -> parada 1 -> parada 2 -> ...

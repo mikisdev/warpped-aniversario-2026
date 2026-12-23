@@ -32,7 +32,8 @@ npm run build      # salida en dist/
 public/
   favicon.ico
   audio/super-estrella.mp3   # (a añadir por el usuario) audio de fondo
-  fotos/                     # (a añadir por el usuario) p. ej. media-sevilla.jpg; NO subir a repos públicos
+  img/                       # fotos usadas ahora (p. ej. viaje-corunia.jpg); NO subir a repos públicos
+  fotos/recuerdos/           # (a añadir por el usuario) 01.jpg, 02.jpg… de la galería; NO subir a repos públicos
 src/
   index.html                 # lang="es", viewport-fit=cover, theme-color
   main.ts                    # bootstrapApplication(App, appConfig)
@@ -42,18 +43,20 @@ src/
     app.ts / app.html        # shell: inicio, navegación, fondos, barras, slides, contador
     app.spec.ts              # pruebas del candado
     data.ts                  # AGREGADOR: exporta D, QUIZ y PALETTES a partir de constants/
-    fx.ts                    # <app-fx>: canvas solo para el confeti (burst)
+    fx.ts                    # <app-fx>: canvas solo para el confeti (burst) y calentar() de sprites
+    preload.ts               # Precarga de inicio: imágenes (decode), fuentes y sprites; progreso 0..1
     quiz.ts                  # <app-quiz>: test final
     constants/               # FUENTE DE VERDAD de los textos y datos
       tipos.ts               # interfaces compartidas (no tocar)
       portada.constants.ts   # pantalla 0
       canciones.constants.ts # pantalla 1
       viajes.constants.ts    # pantalla 2
-      km.constants.ts        # pantalla 3
-      carrera.constants.ts   # pantalla 4 (carrera destacada)
-      tiktok.constants.ts    # pantalla 5
-      test.constants.ts      # pantalla 6
-      regalo.constants.ts    # pantalla 7
+      recuerdos.constants.ts # pantalla 3 (galería de recuerdos)
+      km.constants.ts        # pantalla 4
+      carrera.constants.ts   # pantalla 5 (carrera destacada)
+      tiktok.constants.ts    # pantalla 6
+      test.constants.ts      # pantalla 7
+      regalo.constants.ts    # pantalla 8
 ```
 
 Los ficheros antiguos `app.component.*`, `styles.scss` y `app.routes.ts` se eliminaron. `angular.json` apunta a `src/styles.css`.
@@ -62,25 +65,30 @@ Los ficheros antiguos `app.component.*`, `styles.scss` y `app.routes.ts` se elim
 
 | # | Pantalla | Notas |
 |---|----------|-------|
-| – | Inicio «Toca para empezar» | Botón `.start` a pantalla completa. Mientras `started()` sea `false` se muestra encima de todo. Al tocarlo se desbloquea el audio |
+| – | Inicio «Preparando recuerdos…» → «Toca para empezar» | Botón `.start` a pantalla completa. Mientras `started()` sea `false` se muestra encima de todo. Primero precarga con barra de cinta; al terminar se habilita el toque, que desbloquea el audio |
 | 0 | Portada | «Mixtape visual»: nombres y año en título gigante, pegatinas, vinilo que gira, garabatos, grano y trama de puntos |
 | 1 | Canciones del año | Página de revista con recortes: tarjeta «Reproduciendo» con la nº 1 como portada (carátula recortada, vinilo, cinta, pegatina de estrella) y tracklist de las otras 4 con números enormes en contorno |
 | 2 | Viajes | Mapa de collage en cuaderno de viaje: contorno recortado en papel, ruta a rotulador con flechas, pines-pegatina numerados y polaroids con cinta |
-| 3 | Kilómetros corridos juntos | Dorsal / marcador gigante: número en contorno que se llena de abajo arriba, pegatina «km», pista oval y huellas de zapatilla |
-| 4 | Carrera destacada | Dos tiempos: texto de suspense palabra a palabra y, después, postal de la Media Maratón de Sevilla con nuestra foto, sello postal, matasellos y pegatinas con los datos. `CI = 4` |
-| 5 | Racha de TikTok | Glitch de vídeo vertical: número con canales cian/rosa, scanlines y cuadrícula de 365 días como píxeles de colores |
-| 6 | Test («¿Cuánto nos conocemos?») | Concurso de revista: opciones-pegatina con sombra dura, progreso tipo cinta y sello «CASI» al fallar. `QI = 6`. Bloquea el avance hasta acertar todo |
-| 7 | Regalo desbloqueado | Entrada de concierto impresa: ticket que sale de una ranura, destello holográfico, sello «Canjeable», cintas de marquee y confeti. `GI = 7`. Botón «Volver a verlo» |
+| 3 | Galería de recuerdos | Dos tiempos: texto de suspense («Estos viajes tienen todos recuerdos increíbles») y, después, fotos verticales tipo polaroid que se lanzan una a una y forman un montón desordenado, con sello final y marquee con los lugares. `RI = 3` |
+| 4 | Kilómetros corridos juntos | Dorsal / marcador gigante: número en contorno que se llena de abajo arriba, pegatina «km», pista oval y huellas de zapatilla |
+| 5 | Carrera destacada | Dos tiempos: texto de suspense palabra a palabra y, después, postal de la Media Maratón de Sevilla con nuestra foto, sello postal, matasellos y pegatinas con los datos. `CI = 5` |
+| 6 | Racha de TikTok | Glitch de vídeo vertical: número con canales cian/rosa, scanlines y cuadrícula de 365 días como píxeles de colores |
+| 7 | Test («¿Cuánto nos conocemos?») | Concurso de revista: opciones-pegatina con sombra dura, progreso tipo cinta y sello «CASI» al fallar. `QI = 7`. Bloquea el avance hasta acertar todo |
+| 8 | Regalo desbloqueado | Entrada de concierto impresa: ticket que sale de una ranura, destello holográfico, sello «Canjeable», cintas de marquee y confeti. `GI = 8`. Botón «Volver a verlo» |
 
 ### Detalle por pantalla
 
+- **Inicio (precarga)**: `App.precarga` (`Precarga` de `preload.ts`) arranca en `ngOnInit`. Recoge las URLs de `RECUERDOS.fotos[].src`, `CARRERA.foto` y `VIAJES.mapa.paradas[].foto` (solo las definidas, sin duplicados), hace `new Image()` + `await img.decode()` con catch (un fallo no bloquea) en `Promise.allSettled`, espera `document.fonts.ready` y llama a `Fx.calentar()` (prerenderiza los sprites del confeti). `progreso` es un signal 0..1 y `listo` otro. Límites: `PORTADA.timeoutMs` (10 s, al vencer se da por lista) y `PORTADA.minMs` (800 ms mínimo visible). Mientras carga, `.start.ld` muestra `PORTADA.textoCargando`, el porcentaje en `.outline` (`.ld-pct`) y una barra de cinta (`.ld-tape` > `.ld-fill`, solo `scaleX`); tiene `aria-busy`, `pointer-events: none` y el clic se ignora. Al estar listo (`.ld-ready`) el texto pasa a `PORTADA.textoInicio` con `.pop` y se reactiva el latido del icono. `role="progressbar"` con `aria-valuenow`; el texto de estado lleva `aria-live="polite"`. Con `prefers-reduced-motion` no hay transición de barra ni latido. La barra de carga usa las custom properties de la paleta (`vars(n)`): el botón `.ld` lleva `[style]="vars(0)"` (paleta de la portada), relleno `--m1`→`--m3`, pista `--paper` translúcida, borde `--ink` con anillo `--paper` y `--hard-shadow`, porcentaje con `--outline-color: var(--m3)` y texto en `--paper`; sin colores fijos en las clases `ld-`, así que al cambiar la paleta en `portada.constants.ts` la barra se actualiza sola. Tras la precarga se montan las imágenes ocultas en `.ld-cache` (`visibility: hidden`, sin `display: none`) para que la decodificación ya esté hecha cuando se muestren en su pantalla.
 - **Inicio**: `start()` marca `started`, crea un `Audio` con `CANCIONES.audio` en bucle y volumen `CANCIONES.volumen`. Si falta el MP3 o el navegador lo bloquea, la app sigue sin sonido y sin errores. `onKey` ignora el teclado hasta que `started()` sea `true`. Con `audio: ''` no se reproduce nada.
 - **Portada**: título gigante con entrada `.pop`, garabatos (`.scribble`), pegatinas (`.sticker`), vinilo (`.vinyl`), marquee y parallax con puntero o giroscopio (`--px`/`--py`).
 - **Canciones**: la nº 1 va en una tarjeta oscura (`#121212`) con carátula recortada (borde irregular con `clip-path`, rotación ligera y sombra dura) con trama de puntos, vinilo que gira lento por detrás, cinta `.tape`, pegatina de estrella «Súper estrella» en verde `#1ed760` que gira a saltos (`steps(12)`), barra de progreso en bucle, controles-sticker decorativos y marquee con el título. Las 4 siguientes van en filas con el número (2-5) en contorno (`.outline`), miniatura recortada de 44 px y entrada `.pop` alterna. Los tiempos y controles son decorativos y no están en las constantes. Las carátulas son degradados con emoji (`e` de la canción, o `CANCIONES.emojiPorDefecto` en la nº 1 y `CANCIONES.emojis[0]` en la lista), no portadas reales.
 - **Viajes**: las coordenadas se calculan desde `lon`/`lat` reales con una proyección simple (`viewBox 0 0 270 215`). Ruta: **Cáceres (origen) → Islantilla → A Coruña → Lisboa → Granada**. El contorno son tres capas SVG con el mismo `d` (sombra dura, relleno con borde blanco y trama de puntos). Cada tramo (halo blanco + trazo de rotulador) se dibuja con `stroke-dashoffset` (`pathLength="1"`), dura 1,2 s y arranca 1,5 s después del anterior, con una flecha de dirección (`mapa.flechas`, calculada en `viajes.constants.ts`). Pines-pegatina numerados y polaroids con `.tape` aparecen cuando llega la línea (`--d` calculado por posición). Los polaroids son una cuadrícula de 4 columnas; si la parada tiene `foto` se muestra la imagen y si no el emoji. Marquee girado con las ciudades en orden de ruta. El contorno es aproximado.
+- **Galería de recuerdos** (`RI = 3`): comparte con la carrera el mecanismo de fase en `app.ts` (`startFase(ms, alEmpezarFase2?)`) y un único `clearFase()` que cancela el `setTimeout` de la intro y el `setInterval` de las fotos (se llama al salir de la pantalla y en `ngOnDestroy`). `go(RI)` pone `mostradas = 0` y `fase = 1`; al pasar a la fase 2 `lanzarFotos()` sube `mostradas` una unidad cada `RECUERDOS.intervaloMs`. Al volver atrás la secuencia se repite desde cero. Con `prefers-reduced-motion` se salta la fase 1 y `mostradas` arranca ya en el total (montón formado, sin animaciones ni temblor).
+  - **Fase 1** (`.re-intro`): fondo oscuro de la paleta con `.grain`/`.halftone`, palabras en `.pop` escalonadas (`--d`), palabra clave (`RECUERDOS.introPalabraClave`) en `.outline` gigante (sin `.scribble`, para distinguirla de la carrera), estrella-pegatina distinta (`.re-burst`, gira con `steps(6)`) y marquee tenue «Recuerdos ·». Sale con `re-out` (transform + opacity).
+  - **Fase 2** (`.re-main`): pegatina `etiqueta`, marquee girado con `RECUERDOS.marquee` (por defecto los lugares de los viajes) y el montón `.re-pile` (altura fija con `dvh`/`vh`). Cada `.re-photo` (marco blanco, sombra dura, `.tape` en una de cada tres) pasa a `.re-throw` cuando `k < mostradas()`: vuela a saltos con `steps()` desde un borde (arriba / izquierda / derecha), golpea con rebote (`--spring`) y se aplasta (squash) al aterrizar. Los valores de cada foto salen de `fotoStyle(k)` en `app.ts` (determinista, sin `Math.random`) como `--from-x`, `--from-y`, `--from-rot`, `--rot`, `--tx`, `--ty`, `--z`. Tras la última foto aparece `.stamp` con `RECUERDOS.sello` y el montón hace un pequeño temblor (`.re-shake`). Si una foto no tiene `src` se ve un placeholder con degradado y emoji.
 - **Kilómetros / TikTok**: `animateCount()` sube de 0 al valor en 1,6 s con ease-out y `requestAnimationFrame`. Con `prefers-reduced-motion` muestra el valor final directamente.
 - **Kilómetros**: el número va en dos capas con el mismo `count()`: contorno (`.outline`) y relleno que sube con `--p = count() / D.km` (solo `transform`). Pegatina «km», pista oval SVG (`.scribble`) que se dibuja en 1,6 s con un punto que la recorre (`offset-path`) y 8 huellas de zapatilla que aparecen a saltos.
-- **Carrera destacada** (`CI = 4`): señal `fase` (1 = suspense, 2 = postal) en `app.ts`. `go(CI)` la pone a 1 y arranca un `setTimeout` de `CARRERA.introDuracionMs`; al salir de la pantalla o al destruir el componente se limpia el temporizador (`clearFase`), así que al volver atrás la secuencia se repite. Con `prefers-reduced-motion` se salta la fase 1 y se muestra la fase 2 sin animaciones. La navegación por toque no cambia.
+- **Carrera destacada** (`CI = 5`): señal `fase` (1 = suspense, 2 = postal) en `app.ts`. `go(CI)` la pone a 1 y arranca un `setTimeout` de `CARRERA.introDuracionMs`; al salir de la pantalla o al destruir el componente se limpia el temporizador (`clearFase`), así que al volver atrás la secuencia se repite. Con `prefers-reduced-motion` se salta la fase 1 y se muestra la fase 2 sin animaciones. La navegación por toque no cambia.
   - **Fase 1** (`.ca-intro`): fondo oscuro de la paleta con `.grain`/`.halftone`, texto enorme con palabras en `.pop` escalonadas (`--d`), palabra clave (`CARRERA.introPalabraClave`) resaltada con `.scribble` y estrella-pegatina que gira a saltos, marquee tenue «Esta carrera ·». Sale con `ca-out` (transform + opacity) justo antes de cambiar de fase.
   - **Fase 2** (`.ca-main`): pegatina `etiqueta`, título en `.outline`, postal (`.ca-postal`: papel crema, borde blanco, sombra dura, cinta, foto 3:2 con `object-fit: cover` o placeholder con emoji, pie manuscrito, sello postal dentado y matasellos SVG «LUGAR · año»), `.stamp` con la distancia que se estampa con retraso, pegatinas de tiempo y fecha, dorsal opcional y marquee con el nombre de la carrera. `tiempo`, `dorsal` y `foto` son opcionales.
 - **TikTok**: la cuadrícula `.streak` está en `position: absolute; inset: 0; z-index: -1`, con 15 columnas, `opacity: 0.45` y `pointer-events: none`. Las casillas se rellenan con `d < count()`; se colorean con `:nth-child` (cian, rosa, naranja) y solo parpadea la última (`.last`, `d === count() - 1`). El número tiene glitch con dos copias `::before`/`::after` (`data-t`) que saltan con `steps()`, scanlines estáticas, llama-sticker y marquee «Día N». El mensaje queda centrado en vertical. Si `TIKTOK.valor` supera 365, la cuadrícula se queda llena y ninguna casilla parpadea.
@@ -135,7 +143,7 @@ Utilidades reutilizables al inicio de `styles.css` (la estética de la portada, 
 | `.mix` | Capa de decoración dentro de `.bg` (no es del kit, pero la usan todas las pantallas) |
 | `.vinyl` | Vinilo que gira (portada y canciones) |
 
-Las clases de cada pantalla llevan prefijo: `spo-` (canciones), `vj-`/`map-`/`polaroid` (viajes), `km-`, `tk-`/`streak`, `qz-`/`quiz-`, `rg-`/`ticket`, `ca-` (carrera).
+Las clases de cada pantalla llevan prefijo: `spo-` (canciones), `vj-`/`map-`/`polaroid` (viajes), `km-`, `tk-`/`streak`, `qz-`/`quiz-`, `rg-`/`ticket`, `ca-` (carrera), `re-` (recuerdos).
 
 ## Datos y constantes (`src/app/constants/`)
 
@@ -143,18 +151,21 @@ Cada fichero contiene los textos, datos y paleta de su pantalla. Es lo único qu
 
 | Fichero | Qué se edita |
 |---|---|
-| `portada.constants.ts` | `kicker`, `nombres`, `anio`, `textoInicio`, `iconoInicio`, paleta |
+| `portada.constants.ts` | `kicker`, `nombres`, `anio`, `textoInicio`, `textoCargando`, `iconoInicio`, `minMs`, `timeoutMs`, paleta |
 | `canciones.constants.ts` | `lista` (la primera es la súper estrella), etiquetas, `emojiPorDefecto`, `emojis` (solo se usa `emojis[0]`), `audio`, `volumen`, paleta |
 | `viajes.constants.ts` | `lugares` (orden de la ruta y del test), `PARADAS` (lon/lat, emoji, pie, `foto?`), `ORIGEN`, `COSTA`, paleta |
+| `recuerdos.constants.ts` | `introTexto`, `introPalabraClave`, `introDuracionMs`, `etiqueta`, `fotos` (`{ src?, alt, pie?, emoji? }`), `intervaloMs`, `aspecto` (def. `'3 / 4'`), `marquee`, `sello`, paleta (todo de ejemplo) |
 | `km.constants.ts` | `valor`, `unidad`, paleta |
 | `carrera.constants.ts` | `introTexto`, `introPalabraClave`, `introDuracionMs`, `titulo`, `etiqueta`, `lugar`, `fecha`, `distancia`, `unidad`, `tiempo?`, `dorsal?`, `foto?`, `fotoAlt`, `emojiPlaceholder`, `pie`, `matasellos`, paleta (todo de ejemplo) |
 | `tiktok.constants.ts` | `valor`, `unidad`, `diasCuadricula`, paleta |
 | `test.constants.ts` | `reiniciar`, `etiqueta`, `textos`, `preguntas` (`q`, `ok`, `mal[3]`), paleta |
 | `regalo.constants.ts` | `premio`, `titulo`, `etiquetaVale`, `botonVolver`, `confeti` (`cantidad`, `emojis`), paleta |
 
-- `data.ts` es solo un agregador: exporta `D`, `QUIZ` y `PALETTES`. `PALETTES` es `PorPantalla<Paleta>` (8 entradas de `[fondoA, fondoB, mancha1, mancha2, mancha3]`).
-- Índices en `app.ts`: `KI = 3` (km), `CI = 4` (carrera), `TI = 5` (TikTok), `QI = 6` (test), `GI = 7` (regalo). Al añadir pantallas hay que revisar `screens`, `PALETTES`, los `@case`/`@if (n === …)` de `app.html`, `vars(n)` y los disparadores de `animateCount` y del confeti.
-- La foto de la carrera va en `public/fotos/` (p. ej. `/fotos/media-sevilla.jpg`) y no se sube a repositorios públicos.
+- `data.ts` es solo un agregador: exporta `D`, `QUIZ` y `PALETTES`. `PALETTES` es `PorPantalla<Paleta>` (9 entradas de `[fondoA, fondoB, mancha1, mancha2, mancha3]`).
+- Índices en `app.ts`: `RI = 3` (recuerdos), `KI = 4` (km), `CI = 5` (carrera), `TI = 6` (TikTok), `QI = 7` (test), `GI = 8` (regalo). Al añadir pantallas hay que revisar `screens`, `PALETTES`, los `@case`/`@if (n === …)` de `app.html`, `vars(n)` y los disparadores de `animateCount` y del confeti.
+- La foto de la carrera va en `public/` (ahora `/img/viaje-corunia.jpg`; en la URL no va «public») y no se sube a repositorios públicos.
+- Las fotos de la galería de recuerdos van en `public/fotos/recuerdos/` (p. ej. `/fotos/recuerdos/01.jpg`) y tampoco se suben a repos públicos. Conviene reducirlas a ~900 px de ancho y comprimirlas (≈150-250 KB cada una), porque se cargan todas al entrar (`loading="eager"`).
+- **Reglas de precarga**: toda imagen nueva en constantes (`foto`/`src`) se precarga sola si pertenece a recuerdos, carrera o paradas de viajes; si se añade otro origen de imágenes hay que incluirlo en `urlsImagenes()` (`preload.ts`). El audio NO se precarga (iOS lo bloquea antes del toque): se crea y reproduce en `start()`. Un fallo de carga nunca bloquea. Prefijo de clases `ld-`; solo `transform`/`opacity`.
 - Si se cambia el orden de las paradas en `viajes.constants.ts`, hay que revisar `lugares` y la pregunta 2 del test.
 - Los datos actuales son de ejemplo. Hay que sustituirlos por los reales.
 

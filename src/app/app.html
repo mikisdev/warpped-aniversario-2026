@@ -45,6 +45,13 @@
           <span class="halftone halftone--bl"></span>
         </div>
       }
+      @if (n === 8) {
+        <div class="mix" aria-hidden="true">
+          <span class="grain"></span>
+          <span class="halftone"></span>
+          <span class="halftone halftone--bl"></span>
+        </div>
+      }
       @if (n === 7) {
         <div class="mix" aria-hidden="true">
           <span class="grain"></span>
@@ -66,14 +73,14 @@
           <span class="halftone halftone--bl"></span>
         </div>
       }
-      @if (n === 4) {
+      @if (n === 3) {
         <div class="mix" aria-hidden="true">
           <span class="grain"></span>
           <span class="halftone"></span>
           <span class="halftone halftone--bl"></span>
         </div>
       }
-      @if (n === 3) {
+      @if (n === 4) {
         <div class="mix" aria-hidden="true">
           <span class="grain"></span>
           <span class="halftone"></span>
@@ -251,7 +258,77 @@
         </div>
       }
       @case (3) {
-        <div class="km" [style]="vars(3)">
+        <div class="re" [style]="vars(3)">
+          @if (fase() === 1) {
+            <div class="re-intro" [style.--out]="RECUERDOS.introDuracionMs - 400 + 'ms'">
+              <span class="grain" aria-hidden="true"></span>
+              <span class="halftone" aria-hidden="true"></span>
+              <span class="halftone halftone--bl" aria-hidden="true"></span>
+              <div class="marquee re-marq" style="--rot: 7deg; --speed: 18s" aria-hidden="true">
+                <div class="marquee-track">
+                  @for (m of [1, 2, 3, 4, 5, 6, 7, 8]; track m) {
+                    <span>Recuerdos ·</span>
+                  }
+                </div>
+              </div>
+              <span class="sticker sticker--flat re-burst" style="--rot: -10deg; --d: 1.2s; --steps-dur: 0.8s" aria-hidden="true"></span>
+              <p class="re-suspense" [attr.aria-label]="RECUERDOS.introTexto.join(' ')">
+                @for (w of RECUERDOS.introTexto; track $index; let k = $index) {
+                  <span
+                    class="re-w pop"
+                    aria-hidden="true"
+                    [class.re-key]="w === RECUERDOS.introPalabraClave"
+                    [class.outline]="w === RECUERDOS.introPalabraClave"
+                    [style.--d]="0.15 + k * 0.2 + 's'"
+                  >{{ w }}</span>
+                }
+              </p>
+            </div>
+          } @else {
+            <div class="re-main">
+              <div class="re-top">
+                <span class="sticker re-tag pop" style="--rot: -5deg; --d: 0.05s; --pop-from: 0.3">{{ RECUERDOS.etiqueta }}</span>
+                <div class="marquee re-band" style="--rot: -3deg; --speed: 16s" aria-hidden="true">
+                  <div class="marquee-track">
+                    @for (m of [1, 2, 3, 4, 5, 6, 7, 8]; track m) {
+                      <span>{{ RECUERDOS.marquee }} ·</span>
+                    }
+                  </div>
+                </div>
+              </div>
+              <div class="re-pile" [class.re-shake]="mostradas() >= RECUERDOS.fotos.length">
+                @for (f of RECUERDOS.fotos; track $index; let k = $index) {
+                  <figure
+                    class="re-photo"
+                    [class.re-throw]="k < mostradas()"
+                    [attr.aria-hidden]="k >= mostradas()"
+                    [style]="fotoStyle(k)"
+                  >
+                    @if (k % 3 === 0) {
+                      <span class="tape re-tape" style="--tape-w: 64px" aria-hidden="true"></span>
+                    }
+                    <div class="re-img" [style.aspect-ratio]="RECUERDOS.aspecto">
+                      @if (f.src) {
+                        <img [src]="f.src" [alt]="f.alt" loading="eager" decoding="async" />
+                      } @else {
+                        <span class="re-ph" role="img" [attr.aria-label]="f.alt">{{ f.emoji ?? '📷' }}</span>
+                      }
+                    </div>
+                    @if (f.pie) {
+                      <figcaption class="re-pie">{{ f.pie }}</figcaption>
+                    }
+                  </figure>
+                }
+                @if (mostradas() >= RECUERDOS.fotos.length) {
+                  <span class="stamp re-stamp pop" style="--rot: -10deg; --d: 0.9s; --pop-from: 2.4; --pop-rot: 0deg; --pop-dur: 0.5s">{{ RECUERDOS.sello }}</span>
+                }
+              </div>
+            </div>
+          }
+        </div>
+      }
+      @case (4) {
+        <div class="km" [style]="vars(4)">
           <p class="kicker km-kicker pop" style="--d: 0.05s">{{ KM.kicker }}</p>
           <div class="km-stage" [style.--p]="D.km > 0 ? count() / D.km : 1">
             <svg class="scribble km-track" viewBox="0 0 300 200" aria-hidden="true">
@@ -277,8 +354,8 @@
           </div>
         </div>
       }
-      @case (4) {
-        <div class="ca" [style]="vars(4)">
+      @case (5) {
+        <div class="ca" [style]="vars(5)">
           @if (fase() === 1) {
             <div class="ca-intro" [style.--out]="CARRERA.introDuracionMs - 400 + 'ms'">
               <span class="grain" aria-hidden="true"></span>
@@ -339,9 +416,6 @@
                     <span class="sticker ca-chip ca-time pop" style="--rot: -5deg; --d: 1.2s; --pop-from: 0.3">⏱ {{ CARRERA.tiempo }}</span>
                   }
                   <span class="sticker ca-chip ca-date pop" style="--rot: 4deg; --d: 1.35s; --pop-from: 0.3">📅 {{ CARRERA.fecha }}</span>
-                  @if (CARRERA.dorsal) {
-                    <span class="sticker ca-chip ca-bib pop" style="--rot: -3deg; --d: 1.5s; --pop-from: 0.3">{{ CARRERA.dorsal }}</span>
-                  }
                 </div>
               </div>
               <div class="marquee ca-band" style="--rot: -3deg; --speed: 16s" aria-hidden="true">
@@ -355,8 +429,8 @@
           }
         </div>
       }
-      @case (5) {
-        <div class="tk" [style]="vars(5)">
+      @case (6) {
+        <div class="tk" [style]="vars(6)">
           <p class="kicker tk-kicker pop" style="--d: 0.05s">{{ TIKTOK.kicker }}</p>
           <div class="tk-stage">
             <h1 class="count tk-num" [attr.data-t]="count()">{{ count() }}</h1>
@@ -382,15 +456,15 @@
           </div>
         </div>
       }
-      @case (6) {
-        <div class="qz-head" [style]="vars(6)">
+      @case (7) {
+        <div class="qz-head" [style]="vars(7)">
           <p class="kicker qz-kicker outline pop" style="--d: 0.05s; --pop-y: 24px">{{ TEST.kicker }}</p>
           <span class="sticker qz-tag pop" style="--rot: 8deg; --d: 0.4s; --pop-from: 0.2; --pop-rot: -40deg">{{ TEST.etiqueta }}</span>
         </div>
-        <app-quiz [style]="vars(6)" (unlocked)="onUnlocked()" />
+        <app-quiz [style]="vars(7)" (unlocked)="onUnlocked()" />
       }
-      @case (7) {
-        <div class="rg" [style]="vars(7)">
+      @case (8) {
+        <div class="rg" [style]="vars(8)">
           <div class="rg-band rg-band--top" aria-hidden="true">
             <div class="marquee" style="--rot: -3deg; --speed: 14s">
               <div class="marquee-track">
@@ -415,7 +489,6 @@
               <div class="ticket-stub">
                 <div class="rg-names">
                   <span>{{ D.nombres }}</span>
-                  <span>{{ D.anio }}</span>
                 </div>
                 <svg class="rg-bars" viewBox="0 0 120 22" preserveAspectRatio="none" aria-hidden="true">
                   <line x1="0" y1="11" x2="120" y2="11" stroke-dasharray="2 1 1 2 3 1 1 1 2 2 1 3 2 1 1 2 1 1 3 2 1 2 2 1 1 3 1 2 1 1 2 3 1 1 2 1 3 1 2 2 1 1 1 3 2 1 2 1" />
@@ -440,11 +513,45 @@
     }
   </section>
 
+  @if (precarga.listo()) {
+    <div class="ld-cache" aria-hidden="true">
+      @for (u of imagenes; track u) {
+        <img [src]="u" alt="" decoding="async" />
+      }
+    </div>
+  }
+
   @if (!started()) {
-    <button type="button" class="start" (click)="start()">
+    <button
+      type="button"
+      class="start ld"
+      [style]="vars(0)"
+      [class.ld-ready]="precarga.listo()"
+      [attr.aria-busy]="!precarga.listo()"
+      [attr.aria-disabled]="!precarga.listo()"
+      (click)="precarga.listo() && start()"
+    >
+      <span class="grain" aria-hidden="true"></span>
+      <span class="halftone" aria-hidden="true"></span>
+      <span class="halftone halftone--bl" aria-hidden="true"></span>
       <span class="start-icon" aria-hidden="true">{{ PORTADA.iconoInicio }}</span>
       <span class="start-kicker">{{ PORTADA.kicker }}</span>
-      <span class="start-text">{{ PORTADA.textoInicio }}</span>
+      @if (precarga.listo()) {
+        <span class="start-text pop" aria-live="polite">{{ PORTADA.textoInicio }}</span>
+      } @else {
+        <span class="start-text" aria-live="polite">{{ PORTADA.textoCargando }}</span>
+        <span class="ld-pct outline" aria-hidden="true">{{ pct() }}%</span>
+      }
+      <span
+        class="ld-tape"
+        role="progressbar"
+        aria-label="Progreso de la carga"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        [attr.aria-valuenow]="pct()"
+      >
+        <span class="ld-fill" [style.transform]="'scaleX(' + precarga.progreso() + ')'"></span>
+      </span>
     </button>
   }
 </div>
